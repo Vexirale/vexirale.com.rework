@@ -33,7 +33,7 @@ export function Maintenance({ accent }: { accent: Rgb }) {
 
   return (
     <motion.main
-      className="flex min-h-[100dvh] flex-col items-center justify-center px-4 py-10"
+      className="flex min-h-[100dvh] items-center justify-center px-4 py-10"
       initial={reduced ? { opacity: 0 } : { opacity: 0, y: 16 }}
       animate={{ opacity: 1, y: 0 }}
       transition={{ duration: reduced ? 0.2 : 0.6, ease: "easeOut" }}
@@ -81,7 +81,7 @@ export function Maintenance({ accent }: { accent: Rgb }) {
 
           <div>
             <h1 className="text-2xl font-semibold text-white sm:text-3xl">
-              {siteConfig.name}
+              My portfolio
             </h1>
             <p className="mt-2 text-sm leading-relaxed text-white/60 sm:text-[15px]">
               The site is getting rebuilt from scratch. Back soon.
@@ -118,10 +118,6 @@ export function Maintenance({ accent }: { accent: Rgb }) {
           </div>
         </div>
       </GlassPanel>
-
-      <footer className="mt-8 text-center font-mono text-[11px] uppercase tracking-[0.2em] text-white/25">
-        {siteConfig.name} · {new Date().getFullYear()}
-      </footer>
     </motion.main>
   );
 }
