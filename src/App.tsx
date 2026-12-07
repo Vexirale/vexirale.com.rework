@@ -1,19 +1,18 @@
 import { useEffect, useMemo, useState } from "react";
-import { AnimatePresence } from "framer-motion";
 import { siteConfig } from "./config";
 import { useLanyard } from "./hooks/useLanyard";
 import { useAlbumColor } from "./hooks/useAlbumColor";
 import { useDocumentTitle } from "./hooks/useDocumentTitle";
 import { selectFeaturedActivity } from "./lib/activity";
 import { Background } from "./components/Background";
-import { Landing } from "./components/Landing";
+import { Maintenance } from "./components/Maintenance";
 import { Portfolio } from "./components/Portfolio";
 import { PerfToast } from "./components/PerfToast";
 import { TikTokFinder } from "./pages/TikTokFinder";
 
 export default function App() {
-  const [entered, setEntered] = useState(false);
   const [path] = useState(() => window.location.pathname.replace(/\/+$/, "") || "/");
+  const maintenance = siteConfig.maintenance.enabled;
 
   // Real backdrop-filter blur is opt-in (it's the main FPS cost). Panels are
   // faux-frosted by default; this re-enables true blur when configured.
@@ -33,8 +32,9 @@ export default function App() {
   const albumArt = featured?.kind === "spotify" ? featured.image : null;
   const accent = useAlbumColor(albumArt, siteConfig.accentColor);
 
-  // Reflect activity in the tab title (debounced; reverts when idle).
-  useDocumentTitle(featured);
+  // Reflect activity in the tab title (debounced; reverts when idle). Kept to
+  // the plain site name while in maintenance.
+  useDocumentTitle(maintenance ? null : featured);
 
   if (path === "/tiktok") {
     return (
@@ -50,19 +50,16 @@ export default function App() {
       <Background albumArt={albumArt} />
       <PerfToast />
 
-      <AnimatePresence mode="wait">
-        {entered ? (
-          <Portfolio
-            key="portfolio"
-            data={data}
-            loading={loading}
-            featured={featured}
-            accent={accent}
-          />
-        ) : (
-          <Landing key="landing" onEnter={() => setEntered(true)} data={data} />
-        )}
-      </AnimatePresence>
+      {maintenance ? (
+        <Maintenance accent={accent} />
+      ) : (
+        <Portfolio
+          data={data}
+          loading={loading}
+          featured={featured}
+          accent={accent}
+        />
+      )}
     </>
   );
 }

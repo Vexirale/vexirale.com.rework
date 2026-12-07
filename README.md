@@ -1,7 +1,7 @@
 # vexirale.com
 
-A glassmorphism single-page portfolio: a black landing screen that animates
-away to reveal frosted-glass panels over a slow animated background. The hero
+A glassmorphism single-page portfolio: frosted-glass panels over a slow
+animated background. The hero
 "presence" panel shows a live Discord avatar, status, a rotating bio, social
 links, and a live activity card (Spotify / watching / playing) driven by
 [Lanyard](https://github.com/phineas/lanyard) over WebSocket. Each project is
@@ -9,6 +9,10 @@ its own glass panel.
 
 Built with **React 18 + TypeScript + Vite + Tailwind CSS + Framer Motion +
 lucide-react**. Fully client-side and static — no backend.
+
+> **Currently in maintenance mode.** `/` shows a single maintenance panel with
+> the contact email. Flip `maintenance.enabled` to `false` in
+> [`src/config.ts`](src/config.ts) to bring the portfolio back.
 
 ## Run locally
 

@@ -6,7 +6,8 @@
  *
  *  HOW TO EDIT
  *  -----------
- *  • name / tagline ....... Shown on the landing screen and presence panel.
+ *  • name / tagline ....... Shown on the presence panel.
+ *  • maintenance .......... Swap the whole site for a maintenance panel.
  *  • discordUserId ........ Your Discord ID. Drives the live avatar, status,
  *                           and activity via Lanyard. (You must be a member of
  *                           the Lanyard Discord server for this to work.)
@@ -84,6 +85,15 @@ export interface Social {
 export const siteConfig = {
   name: "vexirale",
   tagline: "Discover me & my projects.",
+
+  // Maintenance mode. While enabled, "/" shows a single maintenance panel with
+  // the contact email instead of the portfolio (/tiktok keeps working). Set
+  // enabled to false to bring the portfolio back.
+  maintenance: {
+    enabled: true,
+    email: "inquiries@vexirale.com",
+  },
+
   discordUserId: "852601534759567410",
   accentColor: "#ffffff",
 
